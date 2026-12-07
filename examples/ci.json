@@ -1,0 +1,18 @@
+{
+  "shards": 3,
+  "fallbackMs": 2000,
+  "tests": [
+    {"id":"import:extract","group":"import-db","historyMs":[7700,8000,8200]},
+    {"id":"import:commit","group":"import-db","historyMs":[2800,3000,3300]},
+    {"id":"billing:wasm-smoke","historyMs":[9200,9000,8900]},
+    {"id":"checkout:mobile","historyMs":[6000,6400,5800]},
+    {"id":"reports:chart","historyMs":[4700,5000,5100]},
+    {"id":"strings:placeholders","historyMs":[]},
+    {"id":"uploads:timeouts","historyMs":[1900,2100,2000]}
+  ],
+  "baseline": [
+    ["import:extract","import:commit","billing:wasm-smoke"],
+    ["checkout:mobile"],
+    ["reports:chart","strings:placeholders","uploads:timeouts"]
+  ]
+}
